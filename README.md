@@ -52,26 +52,35 @@ This integrated tier is an educational way of showing how the signals line up. I
 - **Combined** (Brevik et al., 2020): ASRS AUC **0.904**, WURS AUC **0.956**, both together **0.964** — combining current symptoms with childhood history improves discrimination.
 - A positive screen is not a diagnosis. A negative screen does not rule ADHD out (inattentive presentations and masking can score low). Anxiety, depression, sleep problems, stress, learning differences, and substance use can all produce similar symptoms.
 
+## Design notes
+
+- **Concept: "The Attention Trail."** A wandering coral dot travels a dotted indigo trail through four stops: Quick screen, Full picture, Growing up, and Daily life. On the welcome screen it is an animated trail map; during the check the same trail becomes the progress indicator, with the dot gliding toward each stop as you answer. It hides its runner and shows a static dot when reduced motion is requested.
+- **Palette and type.** Dot-grid periwinkle paper, indigo ink, cobalt actions, coral for attention, sunflower and mint accents. Display type is Bricolage Grotesque; body text is Lexend (designed for reading ease). Both are self-hosted in `assets/fonts/` under the SIL Open Font License 1.1 (license files included), so the app still makes no network calls at runtime.
+- **Tactile cards.** Question cards, primary buttons, tier cards, and the dark next-steps panel use ink borders with hard offset shadows. Motion is limited to the trail dot and direct interaction feedback.
+
 ## UX details
 
 - One question per screen; tap an option (or press `1`–`5` on a keyboard) to answer and auto-advance.
 - `←` / `Backspace` goes back; previous answers stay selected.
 - Multi-select question supports number keys + `Enter`; "None of these" clears other choices.
-- Progress bar and "Question X of 48" throughout; progress auto-saves and can be resumed.
-- Results include: overall summary, four-signal checklist, ASRS Part A screen + dots, descriptive frequency scores, symptom-cluster bars, WURS-25 gauge with both thresholds, context summary, next steps, and a **Copy summary for your clinician** / **Print results** action.
+- Trail progress map and "Question X of 48" throughout; progress auto-saves and can be resumed.
+- Welcome copy adapts to state: start fresh, continue where you left off, or view your last results.
+- Results include: overall summary with a four-pip signal strip, four-signal grid, ASRS Part A screen + dots, descriptive frequency scores, symptom-cluster bars, WURS-25 gauge with both thresholds, context summary, a dark "what to do next" panel, and **Copy summary for your clinician** / **Print results** actions.
 - Copy falls back to a selectable text dialog if the browser blocks clipboard access.
-- Responsive to 390 px wide; respects `prefers-reduced-motion`; print stylesheet outputs results only; accessible labels, focus handling and live toast.
+- Responsive down to 390 px wide; visible keyboard focus, `prefers-reduced-motion` support, accessible labels and live toast; the print stylesheet outputs a clean, light, ink-friendly version of the results only.
 
 ## Files
 
 ```
 adhd-check/
 ├── index.html              # markup shell
-├── styles.css              # design system + responsive + print styles
+├── styles.css              # design system, responsive & print styles
 ├── data.js                 # question bank (ASRS v1.1, WURS-25, context) and scales
 ├── scoring.js              # scoring + signal/tier logic (also loads in Node)
-├── app.js                  # views, keyboard/tap interactions, results, copy/print
+├── app.js                  # views, attention trail, keyboard/tap interactions, results, copy/print
+├── assets/fonts/           # self-hosted Bricolage Grotesque + Lexend (woff2) & OFL licenses
 ├── tests/scoring.test.js   # 23 unit tests for the scoring logic
+├── LICENSE                 # MIT
 └── README.md
 ```
 

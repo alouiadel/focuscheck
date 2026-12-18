@@ -159,9 +159,9 @@
 
   // Three descriptive symptom clusters found in ASRS factor analyses (Stanton et al., 2018)
   const ASRS_DOMAINS = [
-    { id: 'inattention', label: 'Inattention', items: [1, 2, 3, 4, 7, 8, 9, 10, 11], tone: 'teal' },
-    { id: 'motor', label: 'Physical restlessness & impulsivity', items: [5, 6, 12, 13, 14], tone: 'amber' },
-    { id: 'verbal', label: 'Verbal impulsivity & waiting', items: [15, 16, 17, 18], tone: 'indigo' }
+    { id: 'inattention', label: 'Inattention', items: [1, 2, 3, 4, 7, 8, 9, 10, 11], tone: 'cobalt' },
+    { id: 'motor', label: 'Physical restlessness & impulsivity', items: [5, 6, 12, 13, 14], tone: 'coral' },
+    { id: 'verbal', label: 'Verbal impulsivity & waiting', items: [15, 16, 17, 18], tone: 'mint' }
   ];
 
   // Broader DSM-aligned clusters, used to count items rated Often / Very often
@@ -232,7 +232,7 @@
     {
       id: 'partA',
       step: 'Section 1 of 4',
-      chip: 'Part A · Quick screen',
+      chip: 'Quick screen',
       title: 'The 6-question screener',
       timeframe: 'Past 6 months',
       intro:
@@ -247,7 +247,7 @@
     {
       id: 'partB',
       step: 'Section 2 of 4',
-      chip: 'Part B · Full picture',
+      chip: 'Full picture',
       title: 'The rest of the picture',
       timeframe: 'Past 6 months',
       intro:
@@ -262,7 +262,7 @@
     {
       id: 'childhood',
       step: 'Section 3 of 4',
-      chip: 'Childhood · WURS-25',
+      chip: 'Childhood',
       title: 'How things were growing up',
       timeframe: 'Roughly ages 6–12',
       intro:
@@ -277,7 +277,7 @@
     {
       id: 'context',
       step: 'Section 4 of 4',
-      chip: 'Context · A few quick questions',
+      chip: 'Daily life',
       title: 'The bigger picture',
       timeframe: 'Overall',
       intro:
